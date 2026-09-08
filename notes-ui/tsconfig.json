@@ -1,0 +1,16 @@
+{
+	"extends": "./.svelte-kit/tsconfig.json",
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": true
+	}
+	// Path aliases ($lib, $owui, $ui) are configured in svelte.config.js via
+	// kit.alias / kit.dirs.lib and picked up by the generated
+	// ./.svelte-kit/tsconfig.json automatically.
+}

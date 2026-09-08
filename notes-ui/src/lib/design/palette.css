@@ -1,0 +1,40 @@
+/* ============================================================
+   notes-ui — palette & design tokens
+   ------------------------------------------------------------
+   Single source of truth for the visual identity.
+   Edit colors and fonts HERE; everything else references them.
+   ============================================================ */
+@theme {
+	/* -- Typography ------------------------------------------- */
+	--font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+	/* -- Base surfaces (dark graphite-blue) ------------------- */
+	--color-bg: #0a0d12;
+	--color-bg-soft: #0d1118;
+	--color-surface: #11151d;
+	--color-surface-raised: #161c26;
+	--color-surface-overlay: #1a212d;
+
+	/* -- Lines (hairline borders) ----------------------------- */
+	--color-line: #202938;
+	--color-line-strong: #2d3a4d;
+
+	/* -- Ink (text) ------------------------------------------- */
+	--color-ink: #e8ecf3;
+	--color-ink-dim: #99a4b5;
+	--color-ink-faint: #5d6a7d;
+
+	/* -- Accent: calm teal (primary interactive color) -------- */
+	--color-accent: #46c8bc;
+	--color-accent-hi: #74ded3;
+	--color-accent-lo: #2b9d93;
+
+	/* -- Signal: warm amber (sparse highlights, warnings) ----- */
+	--color-signal: #d9a555;
+	--color-signal-hi: #ecbf75;
+
+	/* -- Danger ------------------------------------------------ */
+	--color-danger: #e06c5f;
+	--color-danger-hi: #f08a7e;
+}

@@ -1,0 +1,234 @@
+@import 'tailwindcss' source(none);
+@import './lib/design/palette.css';
+
+/* Scan notes-ui sources + the shared original library for class usage */
+@source './';
+@source '../../src/lib';
+
+/* ------------------------------------------------------------
+   Global base
+   ------------------------------------------------------------ */
+html,
+body {
+	height: 100%;
+}
+
+body {
+	background-color: var(--color-bg);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+	color: var(--color-ink);
+}
+
+/* Technical dotted-grid texture on the page background */
+.bg-grid {
+	background-image:
+		radial-gradient(
+			circle at 1px 1px,
+			color-mix(in oklab, var(--color-line-strong) 32%, transparent) 0.8px,
+			transparent 0
+		);
+	background-size: 20px 20px;
+}
+
+/* Subtle top-left ambient glow */
+.glow-ambient {
+	background-image:
+		radial-gradient(
+			ellipse 60% 45% at 12% 0%,
+			color-mix(in oklab, var(--color-accent) 7%, transparent),
+			transparent 70%
+		),
+		radial-gradient(
+			ellipse 50% 40% at 90% 100%,
+			color-mix(in oklab, var(--color-signal) 4%, transparent),
+			transparent 70%
+		);
+}
+
+/* Hairline panel with a faint gradient edge */
+.panel {
+	background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
+	border: 1px solid var(--color-line);
+}
+
+/* Mono micro-label */
+.microlabel {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-ink-faint);
+}
+
+/* Entrance motion: soft rise, staggered via --stagger custom property */
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.rise {
+	/* `backwards` (not `both`): a forwards fill keeps a transform on the
+	   element after the animation, which turns it into the containing block
+	   for fixed/absolute descendants (dropdowns) and lets overflow-hidden
+	   clip them. The end state matches the natural style, so no fill needed. */
+	animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	animation-delay: calc(var(--stagger, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rise {
+		animation: none;
+	}
+}
+
+/* Explorer context-menu item */
+.menu-item {
+	display: block;
+	width: 100%;
+	padding: 0.45rem 0.75rem;
+	font-size: 12px;
+	text-align: left;
+	color: var(--color-ink-dim);
+	transition:
+		background-color 0.1s,
+		color 0.1s;
+}
+
+.menu-item:hover {
+	background: var(--color-surface-raised);
+	color: var(--color-ink);
+}
+
+/* Markdown body (assistant messages) */
+.md-body {
+	color: var(--color-ink);
+	line-height: 1.65;
+	word-break: break-word;
+}
+
+.md-body > :first-child {
+	margin-top: 0;
+}
+
+.md-body > :last-child {
+	margin-bottom: 0;
+}
+
+.md-body p {
+	margin: 0.625em 0;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4 {
+	margin: 1.1em 0 0.45em;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--color-ink);
+}
+
+.md-body h1 {
+	font-size: 1.15rem;
+}
+.md-body h2 {
+	font-size: 1.05rem;
+}
+.md-body h3 {
+	font-size: 1rem;
+}
+
+.md-body ul,
+.md-body ol {
+	margin: 0.625em 0;
+	padding-left: 1.35em;
+}
+
+.md-body ul {
+	list-style: disc;
+}
+.md-body ol {
+	list-style: decimal;
+}
+
+.md-body li {
+	margin: 0.25em 0;
+}
+
+.md-body a {
+	color: var(--color-accent-hi);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.md-body code {
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+	background: color-mix(in oklab, var(--color-line) 60%, transparent);
+	border: 1px solid var(--color-line);
+	border-radius: 5px;
+	padding: 0.1em 0.35em;
+	color: var(--color-accent-hi);
+}
+
+.md-body pre {
+	margin: 0.75em 0;
+	overflow-x: auto;
+	border-radius: 10px;
+	border: 1px solid var(--color-line);
+	background: var(--color-bg);
+	padding: 0.85em 1em;
+}
+
+.md-body pre code {
+	border: none;
+	background: none;
+	padding: 0;
+	color: var(--color-ink);
+	font-size: 0.8125rem;
+	line-height: 1.6;
+}
+
+.md-body blockquote {
+	margin: 0.75em 0;
+	border-left: 2px solid var(--color-accent-lo);
+	padding-left: 0.9em;
+	color: var(--color-ink-dim);
+}
+
+.md-body table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 0.75em 0;
+	font-size: 0.8125rem;
+}
+
+.md-body th,
+.md-body td {
+	border: 1px solid var(--color-line);
+	padding: 0.45em 0.7em;
+	text-align: left;
+}
+
+.md-body th {
+	background: var(--color-surface-raised);
+}
+
+.md-body hr {
+	border: none;
+	border-top: 1px solid var(--color-line);
+	margin: 1em 0;
+}
