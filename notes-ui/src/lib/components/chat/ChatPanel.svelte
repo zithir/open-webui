@@ -19,6 +19,7 @@
 	import MessageBubble from '$ui/components/chat/MessageBubble.svelte';
 	import ChatComposer from '$ui/components/chat/ChatComposer.svelte';
 	import Spinner from '$owui/components/common/Spinner.svelte';
+	import { vault } from '$ui/vault/state.svelte';
 
 	let { chatId = null }: { chatId?: string | null } = $props();
 
@@ -342,8 +343,12 @@
 
 <div class="flex h-full min-h-0 flex-col">
 	<div class="panel rise flex min-h-0 flex-1 flex-col overflow-hidden">
-		<!-- header -->
-		<div class="flex shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+		<!-- header · h-14 matches the pane header and top bar; extra right
+		     padding when the pane toggle floats over it -->
+		<div
+			class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line px-5 transition-[padding] duration-200 ease-out"
+			class:pr-11={vault.paneCollapsed}
+		>
 			<div class="flex items-center gap-3">
 				<p class="microlabel">{currentChatId ? 'conversation' : 'new conversation'}</p>
 				{#if currentChatId}

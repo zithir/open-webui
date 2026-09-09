@@ -6,85 +6,38 @@
 	let explorerOpen = $state(true);
 </script>
 
-{#if vault.paneCollapsed}
-	<!-- collapsed: floating expand tab -->
-	<button
-		type="button"
-		title="Show notes pane"
-		class="absolute top-1/2 right-2 z-20 flex h-9 w-7 -translate-y-1/2 items-center justify-center rounded-md border border-line bg-surface text-ink-dim transition hover:border-line-strong hover:text-ink"
-		onclick={() => (vault.paneCollapsed = false)}
-	>
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			width="13"
-			height="13"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		>
-			<path d="m9 18 6-6-6-6" />
-		</svg>
-	</button>
-{:else}
-	<div class="panel rise flex h-full w-full flex-col overflow-hidden" style="--stagger: 2">
-		<!-- pane header -->
-		<div class="flex shrink-0 items-center justify-between gap-2 border-b border-line px-3 py-2.5">
-			<div class="flex min-w-0 items-center gap-2">
-				<p class="microlabel truncate">
-					{vault.connected ? `vault · ${vault.name}` : 'vault'}
-				</p>
-				{#if vault.connected}
-					<span
-						class="shrink-0 rounded-sm border border-line px-1 py-0.5 font-mono text-[9px] text-ink-faint"
-						title="storage adapter"
-					>
-						{vault.kind === 'fs-access' ? 'disk' : 'browser'}
-					</span>
-					{#if vault.indexStatus === 'capped'}
-						<span class="shrink-0 font-mono text-[9px] text-signal-hi">index capped</span>
-					{/if}
+<div class="panel rise flex h-full w-full flex-col overflow-hidden" style="--stagger: 2">
+	<!-- pane header · h-14 matches the chat header so the borders line up -->
+	<div class="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-line pl-3 pr-10">
+		<div class="flex min-w-0 items-center gap-2">
+			<p class="microlabel truncate">
+				{vault.connected ? `vault · ${vault.name}` : 'vault'}
+			</p>
+			{#if vault.connected}
+				<span
+					class="shrink-0 rounded-sm border border-line px-1 py-0.5 font-mono text-[9px] text-ink-faint"
+					title="storage adapter"
+				>
+					{vault.kind === 'fs-access' ? 'disk' : 'browser'}
+				</span>
+				{#if vault.indexStatus === 'capped'}
+					<span class="shrink-0 font-mono text-[9px] text-signal-hi">index capped</span>
 				{/if}
-			</div>
+			{/if}
+		</div>
 
-			<div class="flex shrink-0 items-center gap-1">
-				{#if vault.connected}
-					<button
-						type="button"
-						title="Rebuild file index"
-						class="flex size-6 items-center justify-center rounded-md text-ink-faint transition hover:text-ink"
-						onclick={() => vault.refreshIndex()}
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="12"
-							height="12"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						>
-							<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-							<path d="M21 3v5h-5" />
-							<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-							<path d="M8 16H3v5" />
-						</svg>
-					</button>
-				{/if}
+		<div class="flex shrink-0 items-center gap-1">
+			{#if vault.connected}
 				<button
 					type="button"
-					title="Hide notes pane"
+					title="Rebuild file index"
 					class="flex size-6 items-center justify-center rounded-md text-ink-faint transition hover:text-ink"
-					onclick={() => (vault.paneCollapsed = true)}
+					onclick={() => vault.refreshIndex()}
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
-						width="13"
-						height="13"
+						width="12"
+						height="12"
 						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
@@ -92,16 +45,20 @@
 						stroke-linecap="round"
 						stroke-linejoin="round"
 					>
-						<path d="m15 18-6-6 6-6" />
+						<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+						<path d="M21 3v5h-5" />
+						<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+						<path d="M8 16H3v5" />
 					</svg>
 				</button>
-			</div>
+			{/if}
 		</div>
+	</div>
 
-		{#if !vault.connected}
-			<!-- connect state -->
-			<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-				{#if vault.needsGrant}
+	{#if !vault.connected}
+		<!-- connect state -->
+		<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
+			{#if vault.needsGrant}
 				<div
 					class="flex size-11 items-center justify-center rounded-md border border-signal/40 bg-signal/10"
 				>
@@ -123,7 +80,11 @@
 				<p class="max-w-44 text-xs leading-relaxed text-ink-dim">
 					Your folder needs access re-granted after a page reload.
 				</p>
-				<button type="button" class="btn-primary px-4 py-2 text-xs" onclick={() => vault.grantVault()}>
+				<button
+					type="button"
+					class="btn-primary px-4 py-2 text-xs"
+					onclick={() => vault.grantVault()}
+				>
 					Restore access
 				</button>
 			{:else}
@@ -150,7 +111,11 @@
 					Connect a local folder to browse and edit text files alongside the chat.
 				</p>
 				<div class="flex flex-col gap-2">
-					<button type="button" class="btn-primary px-4 py-2 text-xs" onclick={() => vault.connectDisk()}>
+					<button
+						type="button"
+						class="btn-primary px-4 py-2 text-xs"
+						onclick={() => vault.connectDisk()}
+					>
 						Open folder…
 					</button>
 					<button
@@ -163,43 +128,42 @@
 					</button>
 				</div>
 			{/if}
-			</div>
-		{:else}
-			<!-- explorer + editor -->
-			<div class="flex min-h-0 flex-1 flex-col">
-				<div class="flex shrink-0 flex-col border-b border-line/60">
-					<button
-						type="button"
-						class="flex items-center gap-2 px-3 py-1.5 text-left"
-						onclick={() => (explorerOpen = !explorerOpen)}
+		</div>
+	{:else}
+		<!-- explorer + editor -->
+		<div class="flex min-h-0 flex-1 flex-col">
+			<div class="flex shrink-0 flex-col border-b border-line/60">
+				<button
+					type="button"
+					class="flex items-center gap-2 px-3 py-1.5 text-left"
+					onclick={() => (explorerOpen = !explorerOpen)}
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="10"
+						height="10"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						class="text-ink-faint transition-transform {explorerOpen ? 'rotate-90' : ''}"
 					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="10"
-							height="10"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"
-							stroke-linecap="round"
-							class="text-ink-faint transition-transform {explorerOpen ? 'rotate-90' : ''}"
-						>
-							<path d="m9 18 6-6-6-6" />
-						</svg>
-						<p class="microlabel !tracking-[0.1em]">explorer</p>
-						<span class="font-mono text-[9px] text-ink-faint">{vault.index.length} files</span>
-					</button>
-					{#if explorerOpen}
-						<div class="flex max-h-52 min-h-32 flex-col">
-							<Explorer />
-						</div>
-					{/if}
-				</div>
-
-				<div class="flex min-h-0 flex-1 flex-col">
-					<Editor onClose={() => vault.closeFile()} />
-				</div>
+						<path d="m9 18 6-6-6-6" />
+					</svg>
+					<p class="microlabel !tracking-[0.1em]">explorer</p>
+					<span class="font-mono text-[9px] text-ink-faint">{vault.index.length} files</span>
+				</button>
+				{#if explorerOpen}
+					<div class="flex max-h-52 min-h-32 flex-col">
+						<Explorer />
+					</div>
+				{/if}
 			</div>
-		{/if}
-	</div>
-{/if}
+
+			<div class="flex min-h-0 flex-1 flex-col">
+				<Editor onClose={() => vault.closeFile()} />
+			</div>
+		</div>
+	{/if}
+</div>
