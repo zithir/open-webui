@@ -66,6 +66,70 @@ function normalizeMessage(message: ServerMessage): UiMessage {
 	};
 }
 
+/* ------------------------------------------------------------------ */
+/* attached-note blocks embedded in user messages                       */
+/* ------------------------------------------------------------------ */
+
+export type MessageNoteSegment = {
+	type: 'note';
+	path: string;
+	bytes?: number;
+	truncated?: boolean;
+	/** Set when the note could not be read at send time */
+	error?: string;
+	/** Note content embedded in the message at send time */
+	body: string;
+};
+
+export type MessageSegment = { type: 'text'; value: string } | MessageNoteSegment;
+
+const NOTE_BLOCK_RE = /<attached_note\s+([^>]*)>\n?([\s\S]*?)\n?<\/attached_note>/g;
+
+function parseNoteAttrs(raw: string): Record<string, string> {
+	const attrs: Record<string, string> = {};
+	for (const match of raw.matchAll(/([a-zA-Z]+)="([^"]*)"/g)) {
+		attrs[match[1]] = match[2];
+	}
+	return attrs;
+}
+
+/**
+ * Split a user message into text and attached-note segments so the bubble can
+ * render note blocks as collapsed chips instead of raw context dumps.
+ */
+export function parseMessageSegments(content: string): MessageSegment[] {
+	const segments: MessageSegment[] = [];
+	let cursor = 0;
+	for (const match of content.matchAll(NOTE_BLOCK_RE)) {
+		const start = match.index ?? 0;
+		if (start > cursor) {
+			segments.push({ type: 'text', value: content.slice(cursor, start) });
+		}
+		const attrs = parseNoteAttrs(match[1]);
+		segments.push({
+			type: 'note',
+			path: attrs.path ?? '',
+			bytes: attrs.bytes ? Number(attrs.bytes) : undefined,
+			truncated: attrs.truncated === 'true',
+			error: attrs.error,
+			body: match[2] ?? ''
+		});
+		cursor = start + match[0].length;
+	}
+	if (cursor < content.length) {
+		segments.push({ type: 'text', value: content.slice(cursor) });
+	}
+
+	// Whitespace-only text between/around note chips would render as blank
+	// gaps once the blocks are collapsed — drop it.
+	return segments.filter((segment, index) => {
+		if (segment.type !== 'text' || segment.value.trim() !== '') return true;
+		const prev = segments[index - 1];
+		const next = segments[index + 1];
+		return !(prev?.type === 'note' || next?.type === 'note');
+	});
+}
+
 /** Convert UI messages to the OpenAI wire format (what /api/chat/completions expects). */
 export function toOpenAIMessages(messages: UiMessage[]): { role: string; content: string }[] {
 	return messages

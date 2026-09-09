@@ -1,21 +1,31 @@
 <script lang="ts">
 	import { renderMarkdown } from '$ui/chat/markdown';
+	import { parseMessageSegments } from '$ui/chat/messages';
 	import type { UiMessage } from '$ui/chat/messages';
 	import Spinner from '$owui/components/common/Spinner.svelte';
+	import NoteChip from '$ui/components/chat/NoteChip.svelte';
 
 	let { message }: { message: UiMessage } = $props();
 
 	const rendered = $derived(
 		message.role === 'assistant' && message.content ? renderMarkdown(message.content) : ''
 	);
+
+	const segments = $derived(message.role === 'user' ? parseMessageSegments(message.content) : []);
 </script>
 
 {#if message.role === 'user'}
 	<div class="flex flex-col items-end">
 		<div
-			class="max-w-[85%] rounded-lg rounded-br-sm border border-accent/25 bg-accent/10 px-4 py-2.5 text-sm leading-relaxed text-ink whitespace-pre-wrap"
+			class="max-w-[85%] rounded-lg rounded-br-sm border border-accent/25 bg-accent/10 px-4 py-2.5 text-sm leading-relaxed text-ink"
 		>
-			{message.content}
+			{#each segments as segment, index (index)}
+				{#if segment.type === 'text'}
+					<span class="whitespace-pre-wrap">{segment.value}</span>
+				{:else}
+					<NoteChip note={segment} />
+				{/if}
+			{/each}
 		</div>
 	</div>
 {:else}
