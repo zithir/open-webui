@@ -75,8 +75,10 @@ export async function buildInlineBlocks(list: NoteAttachment[]): Promise<string>
 			const content = await vault.readForContext(item.path);
 			const truncated = content.length > TRUNCATION_LIMIT;
 			const body = truncated ? content.slice(0, TRUNCATION_LIMIT) : content;
+			// true byte size (not char count) so NoteChip can stat-compare later
+			const bytes = new Blob([content]).size;
 			blocks.push(
-				`<attached_note path="${item.path}" bytes="${content.length}"${truncated ? ' truncated="true"' : ''}>\n${body}\n</attached_note>`
+				`<attached_note path="${item.path}" bytes="${bytes}"${truncated ? ' truncated="true"' : ''}>\n${body}\n</attached_note>`
 			);
 		} catch (err) {
 			blocks.push(`<attached_note path="${item.path}" error="read failed: ${String(err)}"></attached_note>`);

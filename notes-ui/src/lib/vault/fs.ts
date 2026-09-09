@@ -149,6 +149,18 @@ export class VaultFs {
 		return blob.text();
 	}
 
+	/** Byte size of a file, or null when it is missing/inaccessible (cheap stat, no content read). */
+	async statSize(path: string): Promise<number | null> {
+		try {
+			const dir = await this.dirFor(segmentsOf(dirName(path)));
+			const file = await dir.getFileHandle(baseName(path));
+			const blob = await file.getFile();
+			return blob.size;
+		} catch {
+			return null;
+		}
+	}
+
 	async writeFile(path: string, content: string): Promise<void> {
 		const dir = await this.dirFor(segmentsOf(dirName(path)));
 		const file = await dir.getFileHandle(baseName(path), { create: true });
