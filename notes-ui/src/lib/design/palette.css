@@ -3,6 +3,12 @@
    ------------------------------------------------------------
    Single source of truth for the visual identity.
    Edit colors and fonts HERE; everything else references them.
+
+   Two themes ship as custom-property sets:
+     :root / [data-theme='dark']  → graphite blue (default)
+     [data-theme='light']         → cool technical paper
+   The html[data-theme] attribute is set before first paint by
+   the inline bootstrap in app.html (light/dark/system).
    ============================================================ */
 @theme {
 	/* -- Typography ------------------------------------------- */
@@ -29,6 +35,7 @@
 	--color-accent: #46c8bc;
 	--color-accent-hi: #74ded3;
 	--color-accent-lo: #2b9d93;
+	--color-accent-contrast: #07211f;
 
 	/* -- Signal: warm amber (sparse highlights, warnings) ----- */
 	--color-signal: #d9a555;
@@ -37,4 +44,49 @@
 	/* -- Danger ------------------------------------------------ */
 	--color-danger: #e06c5f;
 	--color-danger-hi: #f08a7e;
+	--color-danger-contrast: #2a0d09;
+
+	/* -- Elevation (overlays only; surfaces stay flat) -------- */
+	--shadow-pop: 0 12px 32px -12px rgb(0 0 0 / 0.65), 0 2px 8px -2px rgb(0 0 0 / 0.5);
+	--shadow-modal: 0 24px 64px -24px rgb(0 0 0 / 0.7), 0 4px 16px -4px rgb(0 0 0 / 0.4);
+}
+
+/* -- Light theme: cool technical paper ----------------------- */
+:root[data-theme='light'] {
+	color-scheme: light;
+
+	--color-bg: #f2f4f6;
+	--color-bg-soft: #eaedf1;
+	--color-surface: #fbfcfd;
+	--color-surface-raised: #ffffff;
+	--color-surface-overlay: #ffffff;
+
+	--color-line: #dde2e8;
+	--color-line-strong: #c3ccd6;
+
+	--color-ink: #1c2530;
+	--color-ink-dim: #55637a;
+	--color-ink-faint: #8d99ab;
+
+	/* Accent shifts darker so text/icons and solid fills keep
+	   contrast on light surfaces. `hi` = readable-on-light text
+	   tone, `lo` = pressed/border tone. */
+	--color-accent: #0e8d82;
+	--color-accent-hi: #0b7268;
+	--color-accent-lo: #0a5f57;
+	--color-accent-contrast: #ffffff;
+
+	--color-signal: #a97a24;
+	--color-signal-hi: #8a6114;
+
+	--color-danger: #c8503f;
+	--color-danger-hi: #a83a2b;
+	--color-danger-contrast: #ffffff;
+
+	--shadow-pop: 0 12px 32px -12px rgb(16 26 40 / 0.25), 0 2px 8px -2px rgb(16 26 40 / 0.12);
+	--shadow-modal: 0 24px 64px -24px rgb(16 26 40 / 0.3), 0 4px 16px -4px rgb(16 26 40 / 0.12);
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }

@@ -189,7 +189,7 @@
 			<div class="flex flex-wrap items-center gap-1.5">
 				{#each $attachments as item (item.id)}
 					<div
-						class="flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] transition-colors {item
+						class="flex items-center gap-1 rounded border px-2 py-1 font-mono text-[10px] transition-colors {item
 							.mode === 'upload'
 							? 'border-signal/40 bg-signal/10 text-signal-hi'
 							: 'border-accent/30 bg-accent/10 text-accent-hi'}"
@@ -223,7 +223,7 @@
 
 	<div class="flex items-end gap-2">
 		<div
-			class="relative flex min-h-11 flex-1 items-center rounded-xl border border-line bg-surface px-4 py-2.5 transition-colors focus-within:border-accent/50"
+			class="relative flex min-h-11 flex-1 items-center rounded-md border border-line bg-surface px-4 py-2.5 transition-colors focus-within:border-accent/50"
 		>
 			<textarea
 				bind:this={textareaEl}
@@ -245,7 +245,7 @@
 			{#if mentionOpen && (mentionItems.length > 0 || mentionQuery === '')}
 				<div
 					transition:fly={{ y: 4, duration: 100 }}
-					class="absolute bottom-full left-0 z-40 mb-1.5 w-80 rounded-xl border border-line bg-surface-overlay p-1 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.7)]"
+					class="shadow-pop absolute bottom-full left-0 z-40 mb-1.5 w-80 rounded-md border border-line bg-surface-overlay p-1"
 				>
 					<p class="microlabel !text-[8px] px-2 pt-1 pb-0.5">
 						notes · {mentionPage + 1}/{mentionPages}
@@ -253,7 +253,7 @@
 					{#each mentionItems as item, index (item.path)}
 						<button
 							type="button"
-							class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition-colors {index ===
+							class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs transition-colors {index ===
 							mentionActive
 								? 'bg-accent/10 text-accent-hi'
 								: 'text-ink-dim hover:bg-surface-raised'}"
@@ -295,7 +295,7 @@
 				onclick={onStop}
 				title="Stop generating"
 				aria-label="Stop generating"
-				class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-danger/40 bg-danger/10 text-danger-hi transition hover:bg-danger/20"
+				class="flex size-11 shrink-0 items-center justify-center rounded-md border border-danger/40 bg-danger/10 text-danger-hi transition hover:bg-danger/20"
 			>
 				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
 					<rect x="6" y="6" width="12" height="12" rx="2" />
@@ -308,7 +308,7 @@
 				disabled={busy || disabled}
 				aria-label="Send message"
 				title="Send (Enter)"
-				class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-accent-hi to-accent-lo text-[#07211f] transition hover:brightness-110 disabled:opacity-40"
+				class="btn-primary flex size-11 shrink-0 items-center justify-center rounded-md"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"

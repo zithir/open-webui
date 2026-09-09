@@ -2,32 +2,33 @@
 	import { EditorView, basicSetup } from 'codemirror';
 	import { EditorState } from '@codemirror/state';
 	import { oneDark } from '@codemirror/theme-one-dark';
+	import { defaultHighlightStyle, syntaxHighlighting } from '@codemirror/language';
 	import { languageFor } from '$ui/vault/highlight';
 	import { vault } from '$ui/vault/state.svelte';
+	import { theme } from '$ui/stores/theme.svelte';
 	import { addAttachment } from '$ui/chat/attachments';
 	import { baseName } from '$ui/vault/fs';
 
 	let { onClose }: { onClose?: () => void } = $props();
 
-	const notesTheme = EditorView.theme(
-		{
-			'&': { fontSize: '13px', backgroundColor: 'transparent', height: '100%' },
-			'.cm-content': { fontFamily: 'var(--font-mono)', padding: '10px 0' },
-			'.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.6' },
-			'.cm-gutters': {
-				backgroundColor: 'transparent',
-				color: '#3d4a5f',
-				border: 'none',
-				paddingLeft: '6px'
-			},
-			'.cm-activeLine': { backgroundColor: 'rgba(70, 200, 188, 0.05)' },
-			'.cm-activeLineGutter': { backgroundColor: 'rgba(70, 200, 188, 0.08)' },
-			'.cm-selectionBackground, ::selection': {
-				backgroundColor: 'rgba(70, 200, 188, 0.22) !important'
-			}
+	// Chrome colors ride on design tokens, so both themes stay in sync with the
+	// app shell; only the syntax highlight layer swaps between light/dark.
+	const notesTheme = EditorView.theme({
+		'&': { fontSize: '13px', backgroundColor: 'transparent', height: '100%' },
+		'.cm-content': { fontFamily: 'var(--font-mono)', padding: '10px 0' },
+		'.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.6' },
+		'.cm-gutters': {
+			backgroundColor: 'transparent',
+			color: 'var(--color-ink-faint)',
+			border: 'none',
+			paddingLeft: '6px'
 		},
-		{ dark: true }
-	);
+		'.cm-activeLine': { backgroundColor: 'color-mix(in oklab, var(--color-accent) 5%, transparent)' },
+		'.cm-activeLineGutter': { backgroundColor: 'color-mix(in oklab, var(--color-accent) 8%, transparent)' },
+		'.cm-selectionBackground, ::selection': {
+			backgroundColor: 'color-mix(in oklab, var(--color-accent) 22%, transparent) !important'
+		}
+	});
 
 	let containerEl: HTMLDivElement | undefined = $state();
 	let view: EditorView | null = null;
@@ -38,6 +39,7 @@
 
 		let disposed = false;
 		const content = vault.openContent;
+		const dark = theme.resolved === 'dark';
 
 		// No `await` here — svelte 5 wraps awaited calls in effects in a way that
 		// breaks plain promises; a .then chain keeps this deterministic.
@@ -45,7 +47,7 @@
 			.then((language) => {
 				if (disposed || !containerEl || vault.openFilePath !== path) return;
 				try {
-					createEditor(content, language);
+					createEditor(content, language, dark);
 				} catch (err) {
 					console.error('[notes-ui] editor create failed', err);
 				}
@@ -53,7 +55,7 @@
 			.catch(() => {
 				if (!disposed && containerEl && vault.openFilePath === path) {
 					try {
-						createEditor(content, null);
+						createEditor(content, null, dark);
 					} catch (err) {
 						console.error('[notes-ui] editor create failed', err);
 					}
@@ -67,11 +69,11 @@
 		};
 	});
 
-	function createEditor(initialContent: string, language: unknown) {
+	function createEditor(initialContent: string, language: unknown, dark: boolean) {
 		if (!containerEl) return;
 		const extensions = [
 			basicSetup,
-			oneDark,
+			dark ? oneDark : syntaxHighlighting(defaultHighlightStyle),
 			notesTheme,
 			EditorView.updateListener.of((update) => {
 				if (update.docChanged) {
@@ -174,7 +176,7 @@
 				type="button"
 				onclick={() => vault.saveOpenFile()}
 				disabled={!vault.dirty}
-				class="rounded-lg border px-3 py-1.5 font-mono text-[10px] transition {vault.dirty
+				class="rounded-md border px-3 py-1.5 font-mono text-[10px] transition {vault.dirty
 					? 'border-accent/50 bg-accent/10 text-accent-hi hover:bg-accent/20'
 					: 'border-line text-ink-faint'}"
 			>

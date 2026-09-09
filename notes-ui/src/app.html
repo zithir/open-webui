@@ -1,10 +1,31 @@
 <!doctype html>
-<html lang="en" style="background: #0a0d12">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#0a0d12" />
+		<script>
+			// Theme bootstrap: resolve light/dark/system before first paint.
+			(function () {
+				try {
+					var choice = localStorage.getItem('notes-ui.theme') || 'system';
+					if (choice !== 'light' && choice !== 'dark') choice = 'system';
+					var resolved =
+						choice === 'system'
+							? window.matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light'
+							: choice;
+					var root = document.documentElement;
+					root.dataset.theme = resolved;
+					root.style.colorScheme = resolved;
+					root.style.background = resolved === 'dark' ? '#0a0d12' : '#f2f4f6';
+				} catch (e) {
+					/* default to dark via :root */
+				}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

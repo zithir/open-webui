@@ -10,10 +10,13 @@
 	import { refreshModels } from '$ui/stores/models';
 	import { vault } from '$ui/vault/state.svelte';
 	import { seedDemoVault } from '$ui/vault/demo';
+	import { theme } from '$ui/stores/theme.svelte';
 
 	let { children } = $props();
 
 	onMount(async () => {
+		theme.init();
+
 		// loadSession hydrates the shared user store from the stored token
 		const hasSession = await loadSession();
 		if (hasSession) {

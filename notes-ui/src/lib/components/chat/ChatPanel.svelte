@@ -9,7 +9,12 @@
 	import { getSocketId, onChatEvent, type ChatEventEnvelope } from '$ui/stores/socket';
 	import { postChatCompletion, stopChatTasks } from '$ui/chat/completion';
 	import { flattenServerChat, toOpenAIMessages, type UiMessage } from '$ui/chat/messages';
-	import { attachments, buildInlineBlocks, uploadedFileRefs, clearAttachments } from '$ui/chat/attachments';
+	import {
+		attachments,
+		buildInlineBlocks,
+		uploadedFileRefs,
+		clearAttachments
+	} from '$ui/chat/attachments';
 	import ModelPicker from '$ui/components/chat/ModelPicker.svelte';
 	import MessageBubble from '$ui/components/chat/MessageBubble.svelte';
 	import ChatComposer from '$ui/components/chat/ChatComposer.svelte';
@@ -274,7 +279,10 @@
 
 	async function consumeSseResponse(res: Response, assistant: UiMessage) {
 		if (!res.body) return;
-		const reader = res.body.pipeThrough(new TextDecoderStream()).pipeThrough(new EventSourceParserStream()).getReader();
+		const reader = res.body
+			.pipeThrough(new TextDecoderStream())
+			.pipeThrough(new EventSourceParserStream())
+			.getReader();
 
 		while (true) {
 			const { value, done } = await reader.read();
@@ -328,8 +336,8 @@
 	const empty = $derived(messages.length === 0 && !loading && !loadError);
 </script>
 
-<div class="flex h-full flex-col p-6">
-	<div class="panel rise flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl">
+<div class="flex h-full min-h-0 flex-col">
+	<div class="panel rise flex min-h-0 flex-1 flex-col overflow-hidden">
 		<!-- header -->
 		<div class="flex shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-3.5">
 			<div class="flex items-center gap-3">
@@ -351,7 +359,7 @@
 				<div class="flex h-full flex-col items-center justify-center gap-3">
 					<p class="text-sm text-ink-dim">{loadError}</p>
 					<button
-						class="rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-ink-dim hover:text-ink"
+						class="btn-secondary px-3 py-1.5 font-mono text-[11px]"
 						onclick={() => goto('/c')}
 					>
 						start a new conversation
@@ -382,7 +390,7 @@
 			<ChatComposer
 				onSend={handleSend}
 				onStop={handleStop}
-				generating={generating}
+				{generating}
 				disabled={composerDisabled}
 				placeholder={$models.length === 0 ? 'No models available' : 'Message a model…'}
 			/>

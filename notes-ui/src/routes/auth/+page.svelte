@@ -44,8 +44,8 @@
 	<title>Sign in · notes/ui</title>
 </svelte:head>
 
-<main class="bg-grid glow-ambient flex min-h-dvh items-center justify-center p-6">
-	<div class="panel rise w-full max-w-sm rounded-2xl p-8 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.6)]">
+<main class="bg-grid flex min-h-dvh items-center justify-center p-6">
+	<div class="panel shadow-modal rise w-full max-w-sm rounded-lg p-8">
 		<div class="flex items-center gap-3">
 			<LogoMark size={38} />
 			<div class="flex flex-col">
@@ -59,7 +59,7 @@
 		</h1>
 
 		{#if mode === 'signup' && !signupEnabled}
-			<p class="mt-4 rounded-lg border border-signal/40 bg-signal/10 px-3 py-2.5 text-xs text-signal-hi">
+			<p class="mt-4 rounded-md border border-signal/40 bg-signal/10 px-3 py-2.5 text-xs text-signal-hi">
 				Account creation is disabled on this backend.
 			</p>
 		{:else}
@@ -73,7 +73,7 @@
 							required
 							autocomplete="name"
 							placeholder="Ada Lovelace"
-							class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/20 focus:outline-none"
+							class="mt-1.5 w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/20 focus:outline-none"
 						/>
 					</label>
 				{/if}
@@ -86,7 +86,7 @@
 						required
 						autocomplete="email"
 						placeholder="you@example.com"
-						class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/20 focus:outline-none"
+						class="mt-1.5 w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/20 focus:outline-none"
 					/>
 				</label>
 
@@ -98,23 +98,19 @@
 						required
 						autocomplete={mode === 'signup' ? 'new-password' : 'current-password'}
 						placeholder="••••••••"
-						class="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/20 focus:outline-none"
+						class="mt-1.5 w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-accent/60 focus:ring-2 focus:ring-accent/20 focus:outline-none"
 					/>
 				</label>
 
 				{#if error}
 					<p
-						class="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2.5 text-xs text-danger-hi"
+						class="rounded-md border border-danger/40 bg-danger/10 px-3 py-2.5 text-xs text-danger-hi"
 					>
 						{error}
 					</p>
 				{/if}
 
-				<button
-					type="submit"
-					disabled={busy}
-					class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-accent-hi to-accent-lo py-2.5 text-sm font-semibold text-[#07211f] transition hover:brightness-110 focus:ring-2 focus:ring-accent/40 focus:outline-none disabled:opacity-60"
-				>
+				<button type="submit" disabled={busy} class="btn-primary flex w-full items-center justify-center gap-2 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-accent/60">
 					{#if busy}
 						<Spinner className="size-4" />
 						<span>connecting…</span>

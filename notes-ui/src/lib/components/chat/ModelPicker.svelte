@@ -47,7 +47,7 @@
 		type="button"
 		onclick={toggle}
 		disabled={disabled}
-		class="flex max-w-64 items-center gap-2 rounded-lg border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] text-ink-dim transition hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+		class="flex max-w-64 items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] text-ink-dim transition hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
 		title={current?.name ?? 'Select model'}
 	>
 		<span class="size-1.5 shrink-0 rounded-full bg-accent"></span>
@@ -93,13 +93,13 @@
 			>
 				<div
 					transition:fly={{ y: 4, duration: 120 }}
-					class="w-72 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-line bg-surface-overlay p-1 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.7)]"
+					class="shadow-pop w-72 max-w-[calc(100vw-16px)] overflow-y-auto rounded-md border border-line bg-surface-overlay p-1"
 					style="max-height: {Math.max(96, Math.min(288, pickerRect.top - 16))}px;"
 				>
 					{#each $models as model (model.id)}
 						<button
 							type="button"
-							class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors {model.id ===
+							class="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left text-xs transition-colors {model.id ===
 							value
 								? 'bg-accent/10 text-accent-hi'
 								: 'text-ink-dim hover:bg-surface-raised hover:text-ink'}"

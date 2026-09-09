@@ -8,6 +8,7 @@
 	import { user } from '$owui/stores';
 	import LogoMark from '$ui/components/LogoMark.svelte';
 	import UserChip from '$ui/components/UserChip.svelte';
+	import ThemeToggle from '$ui/components/ThemeToggle.svelte';
 
 	const version = 'v0.1.0';
 
@@ -65,12 +66,13 @@
 		</button>
 
 		<div class="ml-auto flex items-center gap-3">
+			<ThemeToggle />
 			<UserChip user={$user} />
 			<button
 				type="button"
 				onclick={signOut}
 				title="Sign out"
-				class="flex size-8 items-center justify-center rounded-lg border border-line text-ink-dim transition hover:border-line-strong hover:text-danger-hi"
+				class="flex size-8 items-center justify-center rounded-md border border-line text-ink-dim transition hover:border-danger/50 hover:text-danger-hi"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -99,16 +101,14 @@
 		>
 			<nav class="flex flex-col gap-1">
 				<button
-					class="relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors {active ===
+					class="relative flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors {active ===
 					'vault'
 						? 'bg-accent/10 text-accent-hi'
 						: 'text-ink-dim hover:bg-surface-overlay hover:text-ink'}"
 					onclick={() => goto('/')}
 				>
 					{#if active === 'vault'}
-						<span
-							class="absolute top-1.5 bottom-1.5 -left-0.5 w-0.5 rounded-full bg-accent"
-						></span>
+						<span class="absolute top-1.5 bottom-1.5 -left-0.5 w-0.5 rounded-sm bg-accent"></span>
 					{/if}
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -129,7 +129,7 @@
 				</button>
 
 				<button
-					class="relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors {active ===
+					class="relative flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors {active ===
 					'chats'
 						? 'bg-accent/10 text-accent-hi'
 						: 'text-ink-dim hover:bg-surface-overlay'}"
@@ -137,7 +137,7 @@
 				>
 					{#if active === 'chats' && $page.url.pathname === '/c'}
 						<span
-							class="absolute top-1.5 bottom-1.5 -left-0.5 w-0.5 rounded-full bg-accent"
+							class="absolute top-1.5 bottom-1.5 -left-0.5 w-0.5 rounded-sm bg-accent"
 						></span>
 					{/if}
 					<svg
@@ -168,7 +168,7 @@
 						type="text"
 						bind:value={chatQuery}
 						placeholder="search"
-						class="w-full rounded-lg border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] text-ink placeholder:text-ink-faint focus:border-accent/50 focus:outline-none"
+						class="w-full rounded-md border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] text-ink placeholder:text-ink-faint focus:border-accent/50 focus:outline-none"
 					/>
 				</div>
 
@@ -182,7 +182,7 @@
 					{:else}
 						{#each filteredChats as chat (chat.id)}
 							<div
-								class="group relative flex items-center rounded-lg text-[13px] transition-colors {(
+								class="group relative flex items-center rounded-md text-[13px] transition-colors {(
 									$page.url.pathname === `/c/${chat.id}`
 								)
 									? 'bg-accent/10 text-accent-hi'
@@ -198,7 +198,7 @@
 								<button
 									type="button"
 									aria-label="Delete conversation"
-									class="mr-1.5 hidden shrink-0 rounded p-1 text-ink-faint hover:text-danger-hi group-hover:block"
+									class="mr-1.5 hidden shrink-0 rounded-sm p-1 text-ink-faint hover:text-danger-hi group-hover:block"
 									onclick={(e) => handleDeleteChat(e, chat.id)}
 								>
 									<svg
@@ -226,14 +226,17 @@
 			<div class="shrink-0 px-2 pb-1">
 				<p class="microlabel !text-ink-faint/70">backend &middot; :8080</p>
 				<p class="mt-1.5 flex items-center gap-1.5 font-mono text-[10px] text-ink-faint">
-					<span class="size-1.5 rounded-full bg-accent" style="box-shadow: 0 0 6px #46c8bc"></span>
+					<span
+						class="size-1.5 rounded-full bg-accent"
+						style="box-shadow: 0 0 6px color-mix(in oklab, var(--color-accent) 80%, transparent)"
+					></span>
 					proxy connected
 				</p>
 			</div>
 		</aside>
 
 		<!-- main -->
-		<section class="bg-grid glow-ambient min-w-0 flex-1 overflow-hidden">
+		<section class="bg-grid min-w-0 flex-1 overflow-hidden">
 			{@render children()}
 		</section>
 	</div>

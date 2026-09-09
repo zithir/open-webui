@@ -38,7 +38,7 @@
 				</p>
 				{#if vault.connected}
 					<span
-						class="shrink-0 rounded border border-line px-1 py-0.5 font-mono text-[9px] text-ink-faint"
+						class="shrink-0 rounded-sm border border-line px-1 py-0.5 font-mono text-[9px] text-ink-faint"
 						title="storage adapter"
 					>
 						{vault.kind === 'fs-access' ? 'disk' : 'browser'}
@@ -102,75 +102,67 @@
 			<!-- connect state -->
 			<div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
 				{#if vault.needsGrant}
-					<div
-						class="flex size-11 items-center justify-center rounded-full border border-signal/40 bg-signal/10"
+				<div
+					class="flex size-11 items-center justify-center rounded-md border border-signal/40 bg-signal/10"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="var(--color-signal-hi)"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
 					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#ecbf75"
-							stroke-width="1.75"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						>
-							<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-							<path d="M7 11V7a5 5 0 0 1 10 0v4" />
-						</svg>
-					</div>
-					<p class="max-w-44 text-xs leading-relaxed text-ink-dim">
-						Your folder needs access re-granted after a page reload.
-					</p>
+						<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+						<path d="M7 11V7a5 5 0 0 1 10 0v4" />
+					</svg>
+				</div>
+				<p class="max-w-44 text-xs leading-relaxed text-ink-dim">
+					Your folder needs access re-granted after a page reload.
+				</p>
+				<button type="button" class="btn-primary px-4 py-2 text-xs" onclick={() => vault.grantVault()}>
+					Restore access
+				</button>
+			{:else}
+				<div
+					class="flex size-11 items-center justify-center rounded-md border border-accent/30 bg-accent/10"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="var(--color-accent-hi)"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path
+							d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+						/>
+					</svg>
+				</div>
+				<p class="max-w-44 text-xs leading-relaxed text-ink-dim">
+					Connect a local folder to browse and edit text files alongside the chat.
+				</p>
+				<div class="flex flex-col gap-2">
+					<button type="button" class="btn-primary px-4 py-2 text-xs" onclick={() => vault.connectDisk()}>
+						Open folder…
+					</button>
 					<button
 						type="button"
-						class="rounded-lg bg-gradient-to-b from-signal-hi to-signal px-4 py-2 text-xs font-semibold text-[#221a05] transition hover:brightness-110"
-						onclick={() => vault.grantVault()}
+						class="btn-secondary px-4 py-2 font-mono text-[10px]"
+						onclick={() => vault.connectOpfs()}
+						title="Private in-browser storage; works without directory permissions"
 					>
-						Restore access
+						use browser storage
 					</button>
-				{:else}
-					<div
-						class="flex size-11 items-center justify-center rounded-full border border-accent/30 bg-accent/10"
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="18"
-							height="18"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="#74ded3"
-							stroke-width="1.75"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						>
-							<path
-								d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-							/>
-						</svg>
-					</div>
-					<p class="max-w-44 text-xs leading-relaxed text-ink-dim">
-						Connect a local folder to browse and edit text files alongside the chat.
-					</p>
-					<div class="flex flex-col gap-2">
-						<button
-							type="button"
-							class="rounded-lg bg-gradient-to-b from-accent-hi to-accent-lo px-4 py-2 text-xs font-semibold text-[#07211f] transition hover:brightness-110"
-							onclick={() => vault.connectDisk()}
-						>
-							Open folder…
-						</button>
-						<button
-							type="button"
-							class="rounded-lg border border-line px-4 py-2 font-mono text-[10px] text-ink-dim transition hover:text-ink"
-							onclick={() => vault.connectOpfs()}
-							title="Private in-browser storage; works without directory permissions"
-						>
-							use browser storage
-						</button>
-					</div>
-				{/if}
+				</div>
+			{/if}
 			</div>
 		{:else}
 			<!-- explorer + editor -->

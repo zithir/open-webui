@@ -19,11 +19,11 @@
 </script>
 
 <div
-	class="flex items-center gap-2.5 rounded-full border border-line bg-bg-soft/60 py-1 pr-3.5 pl-1"
+	class="flex items-center gap-2.5 rounded-md border border-line bg-bg-soft/60 py-1 pr-3.5 pl-1"
 	title={user?.email}
 >
 	<span
-		class="flex size-7 items-center justify-center rounded-full border border-accent/40 bg-gradient-to-b from-accent/20 to-accent/5 font-mono text-[11px] font-medium text-accent-hi"
+		class="flex size-7 items-center justify-center rounded-sm border border-accent/40 bg-accent/10 font-mono text-[11px] font-medium text-accent-hi"
 	>
 		{initials}
 	</span>

@@ -13,7 +13,7 @@
 {#if message.role === 'user'}
 	<div class="flex flex-col items-end">
 		<div
-			class="max-w-[85%] rounded-2xl rounded-br-md border border-accent/25 bg-accent/10 px-4 py-2.5 text-sm leading-relaxed text-ink whitespace-pre-wrap"
+			class="max-w-[85%] rounded-lg rounded-br-sm border border-accent/25 bg-accent/10 px-4 py-2.5 text-sm leading-relaxed text-ink whitespace-pre-wrap"
 		>
 			{message.content}
 		</div>
@@ -25,11 +25,11 @@
 		{/if}
 
 		<div
-			class="w-full rounded-2xl rounded-bl-md border border-line bg-surface/70 px-4 py-3 text-sm leading-relaxed"
+			class="w-full rounded-lg rounded-bl-sm border border-line bg-surface/70 px-4 py-3 text-sm leading-relaxed"
 		>
 			{#if message.error}
 				<div
-					class="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2.5 text-xs text-danger-hi"
+					class="rounded-md border border-danger/40 bg-danger/10 px-3 py-2.5 text-xs text-danger-hi"
 				>
 					{message.error}
 				</div>

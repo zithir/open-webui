@@ -239,7 +239,7 @@
 						onclick={() => (menuFor = null)}
 					></button>
 					<div
-						class="absolute top-0 right-1 z-30 w-44 rounded-xl border border-line bg-surface-overlay py-1 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.7)]"
+						class="shadow-pop absolute top-0 right-1 z-30 w-44 rounded-md border border-line bg-surface-overlay py-1"
 					>
 						{#if row.node.kind === 'file'}
 							<button class="menu-item" onclick={() => { open(row); menuFor = null; }}>Open</button>
@@ -317,7 +317,7 @@
 			class="absolute inset-0 cursor-default bg-black/50"
 			onclick={() => (dialog = null)}
 		></button>
-		<div class="panel relative z-10 w-full max-w-sm rounded-2xl p-5">
+		<div class="panel shadow-modal relative z-10 w-full max-w-sm rounded-lg p-5">
 			{#if dialog.kind === 'new-file' || dialog.kind === 'new-folder'}
 				<p class="microlabel">
 					{dialog.kind === 'new-file' ? 'new file' : 'new folder'}{dialog.dir ? ` · ${dialog.dir}` : ' · root'}
@@ -325,7 +325,7 @@
 				<input
 					type="text"
 					bind:value={dialogInput}
-					class="mt-3 w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-accent/60 focus:outline-none"
+					class="mt-3 w-full rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-accent/60 focus:outline-none"
 					onkeydown={(event) => event.key === 'Enter' && confirmDialog()}
 				/>
 			{:else if dialog.kind === 'rename'}
@@ -333,7 +333,7 @@
 				<input
 					type="text"
 					bind:value={dialogInput}
-					class="mt-3 w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-accent/60 focus:outline-none"
+					class="mt-3 w-full rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink focus:border-accent/60 focus:outline-none"
 					onkeydown={(event) => event.key === 'Enter' && confirmDialog()}
 				/>
 			{:else if dialog.kind === 'delete'}
@@ -345,7 +345,7 @@
 			{:else if dialog.kind === 'pick-dest'}
 				<p class="microlabel">{dialog.action === 'copy' ? 'copy' : 'move'} · {baseName(dialog.path)}</p>
 				<p class="mt-2 text-xs text-ink-dim">Choose a destination folder.</p>
-				<div class="mt-3 max-h-64 overflow-y-auto rounded-xl border border-line">
+				<div class="mt-3 max-h-64 overflow-y-auto rounded-md border border-line">
 					{#each destFolders as folder (folder.path)}
 						<button
 							type="button"
@@ -379,19 +379,14 @@
 
 			{#if dialog.kind !== 'pick-dest'}
 				<div class="mt-4 flex justify-end gap-2">
-					<button
-						type="button"
-						class="rounded-lg border border-line px-3 py-1.5 font-mono text-[10px] text-ink-dim transition hover:text-ink"
-						onclick={() => (dialog = null)}
-					>
+					<button type="button" class="btn-secondary px-3 py-1.5 font-mono text-[10px]" onclick={() => (dialog = null)}>
 						cancel
 					</button>
 					<button
 						type="button"
-						class="rounded-lg px-3 py-1.5 font-mono text-[10px] font-semibold text-[#07211f] {dialog.kind ===
-						'delete'
-							? 'bg-danger-hi'
-							: 'bg-gradient-to-b from-accent-hi to-accent-lo'}"
+						class="rounded-md px-3 py-1.5 font-mono text-[10px] font-semibold {dialog.kind === 'delete'
+							? 'bg-danger text-danger-contrast hover:brightness-110'
+							: 'btn-primary'}"
 						onclick={confirmDialog}
 					>
 						confirm

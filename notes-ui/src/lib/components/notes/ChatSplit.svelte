@@ -30,7 +30,7 @@
 </script>
 
 <div class="flex h-full min-h-0">
-	<div class="flex min-w-0 flex-1 flex-col p-6" class:opacity-60={resizing}>
+	<div class="flex min-w-0 flex-1 flex-col" class:opacity-60={resizing}>
 		{@render children()}
 	</div>
 
@@ -44,7 +44,7 @@
 			ondblclick={() => (vault.paneWidth = 400)}
 		>
 			<span
-				class="absolute top-1/2 -left-[3px] h-14 w-[7px] -translate-y-1/2 rounded-full bg-transparent transition-colors group-hover:bg-accent/40"
+				class="absolute top-1/2 -left-[3px] h-14 w-[7px] -translate-y-1/2 rounded-sm bg-transparent transition-colors group-hover:bg-accent/40"
 			></span>
 		</button>
 
