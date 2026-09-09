@@ -5,7 +5,7 @@
 	import { getToken } from '$ui/stores/session';
 	import { getChatById } from '$owui/apis/chats';
 	import { refreshChats } from '$ui/stores/chats';
-	import { models } from '$ui/stores/models';
+	import { models, defaultModelId } from '$ui/stores/models';
 	import { getSocketId, onChatEvent, type ChatEventEnvelope } from '$ui/stores/socket';
 	import { postChatCompletion, stopChatTasks } from '$ui/chat/completion';
 	import { flattenServerChat, toOpenAIMessages, type UiMessage } from '$ui/chat/messages';
@@ -51,10 +51,15 @@
 		}
 	});
 
-	// Auto-select the first model once the list arrives (and none is set yet)
+	// Auto-select the user's default model once the list arrives (and none is set yet)
+	const pickInitialModel = () => {
+		const def = $defaultModelId;
+		return def && $models.some((m) => m.id === def) ? def : ($models.at(0)?.id ?? '');
+	};
+
 	$effect(() => {
 		if (!modelId && $models.length > 0) {
-			modelId = $models[0].id;
+			modelId = pickInitialModel();
 		}
 	});
 
@@ -89,8 +94,7 @@
 				modelId = chatModels[0];
 			}
 			if (!modelId) {
-				const first = $models.at(0);
-				if (first) modelId = first.id;
+				modelId = pickInitialModel();
 			}
 			stickToBottom = true;
 			scrollToBottom();
